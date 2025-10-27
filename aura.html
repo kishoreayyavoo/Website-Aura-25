@@ -1,0 +1,1597 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AURA'25 Cytrafest - Nandha Engineering College</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #0a0a0a;
+            color: #fff;
+            overflow-x: hidden;
+        }
+
+        .bg-gradient {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+            background-size: 400% 400%;
+            animation: gradientShift 15s ease infinite;
+            z-index: -1;
+        }
+
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            opacity: 0.3;
+        }
+
+        .falling-tools {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            pointer-events: none;
+            opacity: 0.4;
+        }
+
+        .tool-icon {
+            position: absolute;
+            font-size: 24px;
+            animation: fall linear infinite;
+            opacity: 0.6;
+            filter: drop-shadow(0 0 5px rgba(102, 126, 234, 0.5));
+        }
+
+        @keyframes fall {
+            to {
+                transform: translateY(100vh) rotate(360deg);
+            }
+        }
+
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 1rem 5%;
+            backdrop-filter: blur(10px);
+            background: rgba(15, 12, 41, 0.95);
+            z-index: 1000;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        nav .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo-section {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .college-logo {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 1.2rem;
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .dept-logo {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #f093fb, #f5576c);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 0.8rem;
+            text-align: center;
+            line-height: 1.2;
+            box-shadow: 0 5px 15px rgba(240, 147, 251, 0.4);
+        }
+
+        .logo-text {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .logo-title {
+            font-size: 1.6rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .logo-subtitle {
+            font-size: 0.7rem;
+            color: #888;
+            margin-top: -3px;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        nav a {
+            color: #fff;
+            text-decoration: none;
+            transition: all 0.3s;
+            position: relative;
+            font-size: 0.95rem;
+            font-weight: 500;
+        }
+
+        nav a:hover {
+            color: #667eea;
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, #667eea, #764ba2);
+            transition: width 0.3s;
+        }
+
+        nav a:hover::after {
+            width: 100%;
+        }
+
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 8rem 5% 2rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-content {
+            max-width: 1200px;
+            animation: fadeInUp 1s ease-out;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .cyber-logo {
+            width: 200px;
+            height: 120px;
+            margin: 0 auto 1.5rem;
+            display: block;
+            filter: drop-shadow(0 0 10px rgba(102, 126, 234, 0.5));
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .hero-badge {
+            display: inline-block;
+            padding: 0.5rem 1.5rem;
+            background: rgba(102, 126, 234, 0.2);
+            border: 1px solid rgba(102, 126, 234, 0.5);
+            border-radius: 50px;
+            font-size: 0.9rem;
+            margin-bottom: 1.5rem;
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        .hero h1 {
+            font-size: clamp(3rem, 8vw, 6rem);
+            font-weight: 900;
+            margin-bottom: 0.5rem;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            line-height: 1.2;
+            text-shadow: 0 0 40px rgba(102, 126, 234, 0.3);
+        }
+
+        .hero h2 {
+            font-size: clamp(1.2rem, 2.5vw, 2rem);
+            font-weight: 300;
+            margin-bottom: 1rem;
+            color: #a0a0a0;
+        }
+
+        .college-name {
+            font-size: 1.1rem;
+            color: #888;
+            margin-bottom: 2rem;
+        }
+
+        .date-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1rem 2.5rem;
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.3), rgba(118, 75, 162, 0.3));
+            border: 2px solid rgba(102, 126, 234, 0.5);
+            border-radius: 60px;
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin: 1.5rem 0;
+            backdrop-filter: blur(10px);
+        }
+
+        section {
+            padding: 6rem 5%;
+            max-width: 1400px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: clamp(2.5rem, 5vw, 3.5rem);
+            font-weight: 800;
+            margin-bottom: 3rem;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .events-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .event-card {
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.1), rgba(118, 75, 162, 0.1));
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 2.5rem;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+            overflow: hidden;
+            cursor: pointer;
+        }
+
+        .event-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.2), rgba(118, 75, 162, 0.2));
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .event-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            border-color: rgba(102, 126, 234, 0.5);
+            box-shadow: 0 20px 40px rgba(102, 126, 234, 0.3);
+        }
+
+        .event-card:hover::before {
+            opacity: 1;
+        }
+
+        .event-type {
+            position: relative;
+            display: inline-block;
+            padding: 0.4rem 1rem;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        .event-card h3 {
+            position: relative;
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+            color: #fff;
+        }
+
+        .event-card p {
+            position: relative;
+            color: #b0b0b0;
+            line-height: 1.6;
+            margin-bottom: 1rem;
+        }
+
+        .view-details-btn {
+            position: relative;
+            display: inline-block;
+            padding: 0.8rem 2rem;
+            margin-top: 1rem;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #fff;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 600;
+            transition: all 0.3s;
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+            border: none;
+            cursor: pointer;
+        }
+
+        .view-details-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(102, 126, 234, 0.6);
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 2000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.9);
+            backdrop-filter: blur(5px);
+            animation: fadeIn 0.3s;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .modal-content {
+            background: linear-gradient(135deg, rgba(15, 12, 41, 0.95), rgba(48, 43, 99, 0.95));
+            margin: 2% auto;
+            padding: 0;
+            border: 1px solid rgba(102, 126, 234, 0.3);
+            border-radius: 20px;
+            width: 90%;
+            max-width: 900px;
+            max-height: 90vh;
+            overflow-y: auto;
+            animation: slideDown 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            box-shadow: 0 20px 60px rgba(102, 126, 234, 0.3);
+        }
+
+        @keyframes slideDown {
+            from {
+                transform: translateY(-50px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .modal-header {
+            padding: 2rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            position: relative;
+        }
+
+        .close {
+            position: absolute;
+            right: 2rem;
+            top: 2rem;
+            color: #aaa;
+            font-size: 2rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .close:hover {
+            color: #fff;
+            background: rgba(102, 126, 234, 0.3);
+            transform: rotate(90deg);
+        }
+
+        .modal-body {
+            padding: 2rem;
+        }
+
+        .rounds {
+            position: relative;
+            margin: 1.5rem 0;
+        }
+
+        .round-item {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 1rem 1.2rem;
+            border-radius: 10px;
+            margin-bottom: 0.8rem;
+            border-left: 3px solid #667eea;
+            transition: all 0.3s;
+        }
+
+        .round-item:hover {
+            background: rgba(255, 255, 255, 0.08);
+            transform: translateX(5px);
+        }
+
+        .round-item strong {
+            color: #667eea;
+        }
+
+        .event-details {
+            position: relative;
+            margin-top: 1.5rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .detail-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 0.8rem;
+            font-size: 0.95rem;
+            padding: 0.5rem;
+            border-radius: 8px;
+            transition: all 0.3s;
+        }
+
+        .detail-row:hover {
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        .detail-row span:first-child {
+            color: #888;
+        }
+
+        .detail-row span:last-child {
+            color: #fff;
+            font-weight: 600;
+        }
+
+        .register-btn {
+            position: relative;
+            display: inline-block;
+            width: 100%;
+            padding: 1rem;
+            margin-top: 1.5rem;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #fff;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 600;
+            text-align: center;
+            transition: all 0.3s;
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .register-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(102, 126, 234, 0.6);
+        }
+
+        .coordinators {
+            position: relative;
+            margin-top: 2rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .coordinators h4 {
+            font-size: 1.1rem;
+            color: #667eea;
+            margin-bottom: 1rem;
+        }
+
+        .coordinator-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-top: 1rem;
+        }
+
+        .coordinator-card {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 1.5rem;
+            border-radius: 15px;
+            text-align: center;
+            transition: all 0.3s;
+            border: 1px solid rgba(102, 126, 234, 0.2);
+        }
+
+        .coordinator-card:hover {
+            background: rgba(255, 255, 255, 0.08);
+            transform: translateY(-5px);
+            border-color: rgba(102, 126, 234, 0.5);
+        }
+
+        .coordinator-photo {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            margin: 0 auto 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            font-weight: bold;
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .coordinator-name {
+            font-weight: 600;
+            color: #fff;
+            margin-bottom: 0.3rem;
+        }
+
+        .coordinator-info {
+            font-size: 0.85rem;
+            color: #888;
+        }
+
+        .workshop-card {
+            background: linear-gradient(135deg, rgba(240, 147, 251, 0.1), rgba(102, 126, 234, 0.1));
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(240, 147, 251, 0.3);
+            border-radius: 20px;
+            padding: 2.5rem;
+            margin-top: 2rem;
+            position: relative;
+            overflow: hidden;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .workshop-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(240, 147, 251, 0.2), rgba(102, 126, 234, 0.2));
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .workshop-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 20px 40px rgba(240, 147, 251, 0.3);
+        }
+
+        .workshop-card:hover::before {
+            opacity: 1;
+        }
+
+        .developer-section {
+            min-height: 100vh;
+            padding: 8rem 5% 4rem;
+        }
+
+        .developer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2.5rem;
+            margin-top: 3rem;
+        }
+
+        .developer-card {
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.1), rgba(118, 75, 162, 0.1));
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 2.5rem;
+            text-align: center;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+            overflow: hidden;
+            cursor: pointer;
+        }
+
+        .developer-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.2), rgba(118, 75, 162, 0.2));
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .developer-card:hover {
+            transform: translateY(-15px) scale(1.05);
+            border-color: rgba(102, 126, 234, 0.5);
+            box-shadow: 0 25px 50px rgba(102, 126, 234, 0.4);
+        }
+
+        .developer-card:hover::before {
+            opacity: 1;
+        }
+
+        .developer-photo-large {
+            position: relative;
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            margin: 0 auto 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            font-weight: bold;
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.5);
+            transition: all 0.3s;
+        }
+
+        .developer-card:hover .developer-photo-large {
+            transform: scale(1.1) rotate(5deg);
+        }
+
+        .developer-name-large {
+            position: relative;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #fff;
+            margin-bottom: 0.5rem;
+        }
+
+        .developer-role {
+            position: relative;
+            font-size: 1rem;
+            color: #667eea;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+        }
+
+        .developer-details {
+            position: relative;
+            font-size: 0.9rem;
+            color: #888;
+            line-height: 1.8;
+        }
+
+        .view-profile-btn {
+            position: relative;
+            display: inline-block;
+            padding: 0.8rem 2rem;
+            margin-top: 1.5rem;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #fff;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 600;
+            transition: all 0.3s;
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+            border: none;
+            cursor: pointer;
+        }
+
+        .view-profile-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(102, 126, 234, 0.6);
+        }
+
+        footer {
+            background: rgba(15, 12, 41, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 2rem 5%;
+            text-align: center;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            position: relative;
+            z-index: 1;
+        }
+
+        footer p {
+            color: #888;
+            margin-bottom: 0.5rem;
+        }
+
+        @media (max-width: 768px) {
+            .logo-section {
+                gap: 0.5rem;
+            }
+
+            .college-logo, .dept-logo {
+                width: 35px;
+                height: 35px;
+                font-size: 0.9rem;
+            }
+
+            .logo-title {
+                font-size: 1.2rem;
+            }
+
+            .logo-subtitle {
+                font-size: 0.6rem;
+            }
+
+            nav ul {
+                gap: 1rem;
+                font-size: 0.8rem;
+            }
+
+            .events-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .date-badge {
+                font-size: 1rem;
+                padding: 0.8rem 1.5rem;
+            }
+
+            section {
+                padding: 4rem 5%;
+            }
+
+            .modal-content {
+                width: 95%;
+                margin: 5% auto;
+            }
+
+            .coordinator-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .developer-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .cyber-logo {
+                width: 80px;
+                height: 80px;
+            }
+        }
+
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: rgba(15, 12, 41, 0.5);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            border-radius: 5px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: linear-gradient(135deg, #764ba2, #667eea);
+        }
+    </style>
+</head>
+<body>
+    <div class="bg-gradient"></div>
+    <canvas class="particles" id="particleCanvas"></canvas>
+    <div class="falling-tools" id="fallingTools"></div>
+
+    <nav>
+        <div class="container">
+            <div class="logo-section">
+                <!-- <div class="college-logo">NEC</div>
+                <div class="dept-logo">CSE-CS</div> -->
+                <div class="logo-text">
+                    <div class="logo-title">AURA'25</div>
+                    <div class="logo-subtitle">Nandha Engineering College</div>
+                </div>
+            </div>
+            <ul>
+                <li><a href="#home">Home</a></li>
+                <li><a href="#technical">Technical</a></li>
+                <li><a href="#non-technical">Non-Technical</a></li>
+                <li><a href="#workshop">Workshop</a></li>
+                <li><a href="#developers">Developers</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <img src="https://z-cdn-media.chatglm.cn/files/388a396c-c3df-4e9d-b53e-cffc2cd9b115_cyber%20logo.png?auth_key=1793106296-1d79a99a61a94f22a6e081a347150596-0-b61cc411f2dba60f6ef4cad7de680358" alt="Cyber Security Logo" class="cyber-logo">
+            <div class="hero-badge">Department of CSE - Cyber Security</div>
+            <h1>AURA'25</h1>
+            <h2>CYTRAFEST'25</h2>
+            <p class="college-name">Nandha Engineering College (Autonomous)</p>
+            <div class="date-badge">
+                <span>📅</span>
+                <span>November 7, 2025 | Friday</span>
+            </div>
+        </div>
+    </section>
+
+    <section id="technical">
+        <h2 class="section-title">TECHNICAL EVENTS</h2>
+        
+        <div class="events-grid">
+            <div class="event-card" onclick="openModal('technicalModal')">
+                <span class="event-type">TECHNICAL EVENT</span>
+                <h3>Code Mystery Challenge</h3>
+                <p>A three-round technical event challenging participants to use web development knowledge, logical reasoning, and analytical thinking to solve tasks.</p>
+                <button class="view-details-btn">View Full Details</button>
+            </div>
+        </div>
+    </section>
+
+    <section id="non-technical">
+        <h2 class="section-title">NON-TECHNICAL EVENTS</h2>
+        
+        <div class="events-grid">
+            <div class="event-card" onclick="openModal('nonTechnicalModal')">
+                <span class="event-type">NON-TECHNICAL EVENT</span>
+                <h3>Fun Challenge Fest</h3>
+                <p>A three-round non-technical event focusing on fun, teamwork, and coordination. Test your balance, timing, and quick thinking!</p>
+                <button class="view-details-btn">View Full Details</button>
+            </div>
+        </div>
+    </section>
+
+    <section id="workshop">
+        <h2 class="section-title">WORKSHOP</h2>
+        
+        <div class="workshop-card" onclick="openModal('workshopModal')">
+            <span class="event-type" style="background: linear-gradient(135deg, #f093fb, #f5576c);">WORKSHOP</span>
+            <h3 style="position: relative; font-size: 2rem; margin: 1rem 0;">Art of NetExploitation</h3>
+            <p style="position: relative; font-size: 1.1rem; line-height: 1.8; color: #c0c0c0;">
+                Explore the hidden side of networking and cybersecurity. Learn how attackers exploit network vulnerabilities and how ethical hackers detect and prevent such attacks.
+            </p>
+            <button class="view-details-btn">View Full Details</button>
+        </div>
+    </section>
+
+    <section id="developers" class="developer-section">
+        <h2 class="section-title">Meet the Developers</h2>
+        
+        <div class="developer-grid">
+            <div class="developer-card" onclick="navigateToDeveloper('developer1')">
+                <div class="developer-photo-large">👨‍💻</div>
+                <div class="developer-name-large">Your Name</div>
+                <div class="developer-role">Lead Developer</div>
+                <div class="developer-details">
+                    Department: CSE - Cyber Security<br>
+                    Year: III Year<br>
+                    Role: Full Stack Development & UI/UX Design
+                </div>
+                <button class="view-profile-btn">View Full Profile</button>
+            </div>
+            
+            <div class="developer-card" onclick="navigateToDeveloper('developer2')">
+                <div class="developer-photo-large">👩‍💻</div>
+                <div class="developer-name-large">Team Member 2</div>
+                <div class="developer-role">Co-Developer</div>
+                <div class="developer-details">
+                    Department: CSE - Cyber Security<br>
+                    Year: III Year<br>
+                    Role: Backend Development & Database
+                </div>
+                <button class="view-profile-btn">View Full Profile</button>
+            </div>
+            
+            <div class="developer-card" onclick="navigateToDeveloper('developer3')">
+                <div class="developer-photo-large">👨‍💻</div>
+                <div class="developer-name-large">Team Member 3</div>
+                <div class="developer-role">Designer</div>
+                <div class="developer-details">
+                    Department: CSE - Cyber Security<br>
+                    Year: III Year<br>
+                    Role: UI/UX Design & Graphics
+                </div>
+                <button class="view-profile-btn">View Full Profile</button>
+            </div>
+            
+            <div class="developer-card" onclick="navigateToDeveloper('developer4')">
+                <div class="developer-photo-large">👩‍💻</div>
+                <div class="developer-name-large">Team Member 4</div>
+                <div class="developer-role">Security Analyst</div>
+                <div class="developer-details">
+                    Department: CSE - Cyber Security<br>
+                    Year: III Year<br>
+                    Role: Security Testing & Vulnerability Assessment
+                </div>
+                <button class="view-profile-btn">View Full Profile</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Technical Event Modal -->
+    <div id="technicalModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <span class="event-type">TECHNICAL EVENT</span>
+                <h2 style="font-size: 2.2rem; margin: 1rem 0; color: #fff;">Code Mystery Challenge</h2>
+                <span class="close" onclick="closeModal('technicalModal')">&times;</span>
+            </div>
+            <div class="modal-body">
+                <p style="font-size: 1.05rem; line-height: 1.8; color: #c0c0c0; margin-bottom: 2rem;">
+                    A three-round technical event challenging participants to use web development knowledge, logical reasoning, and analytical thinking to solve tasks.
+                </p>
+
+                <div class="rounds">
+                    <h3 style="color: #667eea; margin-bottom: 1rem;">Event Rounds</h3>
+                    <div class="round-item">
+                        <strong>Round 1:</strong> Code Decryption - Decrypt password from HTML code
+                    </div>
+                    <div class="round-item">
+                        <strong>Round 2:</strong> Image Investigation - Analyze mystery image for hidden clues
+                    </div>
+                    <div class="round-item">
+                        <strong>Round 3:</strong> Debug and Decode - Find mystery box location
+                    </div>
+                </div>
+
+                <div class="event-details">
+                    <h3 style="color: #667eea; margin-bottom: 1rem;">Event Details</h3>
+                    <div class="detail-row">
+                        <span>Team Size:</span>
+                        <span>1-2 Members</span>
+                    </div>
+                    <div class="detail-row">
+                        <span>Time:</span>
+                        <span>9:45 AM - 12:30 PM</span>
+                    </div>
+                    <div class="detail-row">
+                        <span>Venue:</span>
+                        <span>Block 5, CC-15</span>
+                    </div>
+                    <div class="detail-row">
+                        <span>Date:</span>
+                        <span>November 7, 2025 (Friday)</span>
+                    </div>
+                </div>
+
+                <a href="https://docs.google.com/forms/d/e/1FAIpQLSc1VNjHLsTzmDTlIzXJLunDihNoTCdkPHDH8eBY6AsABl4_cg/viewform" target="_blank" class="register-btn">Register Now</a>
+
+                <div class="coordinators">
+                    <h4>Faculty Coordinators</h4>
+                    <div class="coordinator-grid">
+                        <div class="coordinator-card">
+                            <div class="coordinator-photo">👩‍🏫</div>
+                            <div class="coordinator-name">Ms. B. Rajarajeswari</div>
+                            <div class="coordinator-info">📞 9003787474</div>
+                        </div>
+                        <div class="coordinator-card">
+                            <div class="coordinator-photo">👨‍🏫</div>
+                            <div class="coordinator-name">Mr. R. Klothungasuryapandi</div>
+                            <div class="coordinator-info">📞 7871575799</div>
+                        </div>
+                    </div>
+
+                    <h4 style="margin-top: 2rem;">Student Coordinators</h4>
+                    <div class="coordinator-grid">
+                        <div class="coordinator-card">
+                            <div class="coordinator-photo">SJ</div>
+                            <div class="coordinator-name">Mr. S. Jeevanantham</div>
+                            <div class="coordinator-info">III Year CSE-CS<br>📞 9884154373</div>
+                        </div>
+                        <div class="coordinator-card">
+                            <div class="coordinator-photo">PJ</div>
+                            <div class="coordinator-name">Ms. P. Janaranshini</div>
+                            <div class="coordinator-info">III Year CSE-CS<br>📞 9789730591</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Non-Technical Event Modal -->
+    <div id="nonTechnicalModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <span class="event-type">NON-TECHNICAL EVENT</span>
+                <h2 style="font-size: 2.2rem; margin: 1rem 0; color: #fff;">Fun Challenge Fest</h2>
+                <span class="close" onclick="closeModal('nonTechnicalModal')">&times;</span>
+            </div>
+            <div class="modal-body">
+                <p style="font-size: 1.05rem; line-height: 1.8; color: #c0c0c0; margin-bottom: 2rem;">
+                    A three-round non-technical event focusing on fun, teamwork, and coordination. Test your balance, timing, and quick thinking!
+                </p>
+
+                <div class="rounds">
+                    <h3 style="color: #667eea; margin-bottom: 1rem;">Event Rounds</h3>
+                    <div class="round-item">
+                        <strong>Round 1:</strong> Walk in Sync - Follow hand and foot marks on the mat
+                    </div>
+                    <div class="round-item">
+                        <strong>Round 2:</strong> X-O Cup Battle - Head-to-head strategic cup placement
+                    </div>
+                    <div class="round-item">
+                        <strong>Round 3:</strong> Balloon Pyramid - Build a stable pyramid with balloon-filled cups
+                    </div>
+                </div>
+
+                <div class="event-details">
+                    <h3 style="color: #667eea; margin-bottom: 1rem;">Event Details</h3>
+                    <div class="detail-row">
+                        <span>Team Size:</span>
+                        <span>1-2 Members</span>
+                    </div>
+                    <div class="detail-row">
+                        <span>Time:</span>
+                        <span>1:45 PM - 3:30 PM</span>
+                    </div>
+                    <div class="detail-row">
+                        <span>Venue:</span>
+                        <span>Block 5, CC-15</span>
+                    </div>
+                    <div class="detail-row">
+                        <span>Date:</span>
+                        <span>November 7, 2025 (Friday)</span>
+                    </div>
+                </div>
+
+                <a href="https://docs.google.com/forms/d/e/1FAIpQLSc1VNjHLsTzmDTlIzXJLunDihNoTCdkPHDH8eBY6AsABl4_cg/viewform" target="_blank" class="register-btn">Register Now</a>
+
+                <div class="coordinators">
+                    <h4>Faculty Coordinators</h4>
+                    <div class="coordinator-grid">
+                        <div class="coordinator-card">
+                            <div class="coordinator-photo">👩‍🏫</div>
+                            <div class="coordinator-name">Ms. S. Krithika</div>
+                            <div class="coordinator-info">📞 9500546918</div>
+                        </div>
+                        <div class="coordinator-card">
+                            <div class="coordinator-photo">👨‍🏫</div>
+                            <div class="coordinator-name">Mr. M. Santhosh Kumar</div>
+                            <div class="coordinator-info">📞 9566609529</div>
+                        </div>
+                    </div>
+
+                    <h4 style="margin-top: 2rem;">Student Coordinators</h4>
+                    <div class="coordinator-grid">
+                        <div class="coordinator-card">
+                            <div class="coordinator-photo">PA</div>
+                            <div class="coordinator-name">Mr. P. Aswin</div>
+                            <div class="coordinator-info">III Year CSE-CS<br>📞 6374670150</div>
+                        </div>
+                        <div class="coordinator-card">
+                            <div class="coordinator-photo">NK</div>
+                            <div class="coordinator-name">Ms. N.J Kanishka</div>
+                            <div class="coordinator-info">III Year CSE-CS<br>📞 6374265833</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Workshop Modal -->
+    <div id="workshopModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <span class="event-type" style="background: linear-gradient(135deg, #f093fb, #f5576c);">WORKSHOP</span>
+                <h2 style="font-size: 2.2rem; margin: 1rem 0; color: #fff;">Art of NetExploitation</h2>
+                <span class="close" onclick="closeModal('workshopModal')">&times;</span>
+            </div>
+            <div class="modal-body">
+                <p style="font-size: 1.05rem; line-height: 1.8; color: #c0c0c0; margin-bottom: 2rem;">
+                    Explore the hidden side of networking and cybersecurity. Learn how attackers exploit network vulnerabilities and how ethical hackers detect and prevent such attacks. This hands-on workshop covers network scanning, packet analysis, exploitation techniques, penetration testing basics, and securing systems against common threats in a controlled environment.
+                </p>
+
+                <div class="rounds">
+                    <h3 style="color: #f093fb; margin-bottom: 1rem;">Workshop Topics</h3>
+                    <div class="round-item" style="border-left-color: #f093fb;">
+                        <strong>Module 1:</strong> Network Scanning & Reconnaissance
+                    </div>
+                    <div class="round-item" style="border-left-color: #f093fb;">
+                        <strong>Module 2:</strong> Packet Analysis & Traffic Inspection
+                    </div>
+                    <div class="round-item" style="border-left-color: #f093fb;">
+                        <strong>Module 3:</strong> Exploitation Techniques & Tools
+                    </div>
+                    <div class="round-item" style="border-left-color: #f093fb;">
+                        <strong>Module 4:</strong> Penetration Testing Fundamentals
+                    </div>
+                    <div class="round-item" style="border-left-color: #f093fb;">
+                        <strong>Module 5:</strong> Security Hardening & Defense
+                    </div>
+                </div>
+
+                <div class="event-details">
+                    <h3 style="color: #f093fb; margin-bottom: 1rem;">Workshop Details</h3>
+                    <div class="detail-row">
+                        <span>Duration:</span>
+                        <span>Full Day</span>
+                    </div>
+                    <div class="detail-row">
+                        <span>Date:</span>
+                        <span>November 7, 2025 (Friday)</span>
+                    </div>
+                    <div class="detail-row">
+                        <span>Venue:</span>
+                        <span>Block 5, Cyber Security Lab</span>
+                    </div>
+                    <div class="detail-row">
+                        <span>Prerequisites:</span>
+                        <span>Basic Networking Knowledge</span>
+                    </div>
+                </div>
+
+                <a href="https://docs.google.com/forms/d/e/1FAIpQLSc1VNjHLsTzmDTlIzXJLunDihNoTCdkPHDH8eBY6AsABl4_cg/viewform" target="_blank" class="register-btn" style="background: linear-gradient(135deg, #f093fb, #f5576c);">Register for Workshop</a>
+
+                <div class="coordinators">
+                    <h4>Faculty Coordinators</h4>
+                    <div class="coordinator-grid">
+                        <div class="coordinator-card">
+                            <div class="coordinator-photo">👩‍🏫</div>
+                            <div class="coordinator-name">Ms. L. Nanthini</div>
+                            <div class="coordinator-info">📞 8438874437</div>
+                        </div>
+                        <div class="coordinator-card">
+                            <div class="coordinator-photo">👩‍🏫</div>
+                            <div class="coordinator-name">Ms. A. Priyadharshini</div>
+                            <div class="coordinator-info">📞 9342577631</div>
+                        </div>
+                    </div>
+
+                    <h4 style="margin-top: 2rem;">Student Coordinators</h4>
+                    <div class="coordinator-grid">
+                        <div class="coordinator-card">
+                            <div class="coordinator-photo">SB</div>
+                            <div class="coordinator-name">Mr. S.G. Balaji</div>
+                            <div class="coordinator-info">III Year CSE-CS<br>📞 6362365545</div>
+                        </div>
+                        <div class="coordinator-card">
+                            <div class="coordinator-photo">IB</div>
+                            <div class="coordinator-name">Mr. I. Bharath</div>
+                            <div class="coordinator-info">III Year CSE-CS<br>📞 7010783142</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer id="contact">
+        <p><strong>Nandha Engineering College (Autonomous)</strong></p>
+        <p>Accredited by NBA, New Delhi | Affiliated by Anna University Chennai</p>
+        <p>Department of Computer Science and Engineering - Cyber Security</p>
+        <p style="margin-top: 1rem; color: #667eea;">AURA'25 - CYTRAFEST'25</p>
+        <p style="margin-top: 0.5rem; font-size: 0.9rem;">© 2025 All Rights Reserved</p>
+    </footer>
+
+    <script>
+        // Particle Animation
+        const canvas = document.getElementById('particleCanvas');
+        const ctx = canvas.getContext('2d');
+        
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+
+        const particles = [];
+        const particleCount = 80;
+
+        class Particle {
+            constructor() {
+                this.x = Math.random() * canvas.width;
+                this.y = Math.random() * canvas.height;
+                this.size = Math.random() * 2 + 1;
+                this.speedX = Math.random() * 1 - 0.5;
+                this.speedY = Math.random() * 1 - 0.5;
+                this.opacity = Math.random() * 0.5 + 0.2;
+            }
+
+            update() {
+                this.x += this.speedX;
+                this.y += this.speedY;
+
+                if (this.x > canvas.width) this.x = 0;
+                if (this.x < 0) this.x = canvas.width;
+                if (this.y > canvas.height) this.y = 0;
+                if (this.y < 0) this.y = canvas.height;
+            }
+
+            draw() {
+                ctx.fillStyle = `rgba(102, 126, 234, ${this.opacity})`;
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                ctx.fill();
+            }
+        }
+
+        for (let i = 0; i < particleCount; i++) {
+            particles.push(new Particle());
+        }
+
+        function animate() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            
+            particles.forEach(particle => {
+                particle.update();
+                particle.draw();
+            });
+
+            particles.forEach((a, i) => {
+                particles.slice(i + 1).forEach(b => {
+                    const dx = a.x - b.x;
+                    const dy = a.y - b.y;
+                    const distance = Math.sqrt(dx * dx + dy * dy);
+
+                    if (distance < 150) {
+                        ctx.strokeStyle = `rgba(102, 126, 234, ${0.2 * (1 - distance / 150)})`;
+                        ctx.lineWidth = 1;
+                        ctx.beginPath();
+                        ctx.moveTo(a.x, a.y);
+                        ctx.lineTo(b.x, b.y);
+                        ctx.stroke();
+                    }
+                });
+            });
+
+            requestAnimationFrame(animate);
+        }
+
+        animate();
+
+        // Falling Kali Linux Tools Animation
+        const fallingToolsContainer = document.getElementById('fallingTools');
+        const kaliTools = ['🔒', '🔐', '🛡️', '🔑', '⚔️', '🗡️', '🔍', '💻', '⚡', '🌐', '🔧', '⚙️'];
+
+        function createFallingTool() {
+            const tool = document.createElement('div');
+            tool.className = 'tool-icon';
+            tool.textContent = kaliTools[Math.floor(Math.random() * kaliTools.length)];
+            tool.style.left = Math.random() * 100 + '%';
+            tool.style.animationDuration = (Math.random() * 10 + 10) + 's';
+            tool.style.animationDelay = Math.random() * 5 + 's';
+            fallingToolsContainer.appendChild(tool);
+
+            setTimeout(() => {
+                tool.remove();
+            }, 20000);
+        }
+
+        // Create initial tools
+        for (let i = 0; i < 15; i++) {
+            setTimeout(() => createFallingTool(), i * 1000);
+        }
+
+        // Continuously create new tools
+        setInterval(createFallingTool, 2000);
+
+        // Modal Functions
+        function openModal(modalId) {
+            document.getElementById(modalId).style.display = 'block';
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal(modalId) {
+            document.getElementById(modalId).style.display = 'none';
+            document.body.style.overflow = 'auto';
+        }
+
+        // Navigate to Developer Profile
+        function navigateToDeveloper(developerId) {
+            // In a real application, this would navigate to a separate page
+            // For this demo, we'll create a simple alert
+            // In production, you would use: window.location.href = `developer-${developerId}.html`;
+            
+            // Create a simple modal to show developer details
+            const modal = document.createElement('div');
+            modal.className = 'modal';
+            modal.style.display = 'block';
+            modal.id = 'developerModal';
+            
+            let developerContent = '';
+            
+            if (developerId === 'developer1') {
+                developerContent = `
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <h2 style="font-size: 2.2rem; margin: 1rem 0; color: #fff;">Lead Developer Profile</h2>
+                            <span class="close" onclick="closeModal('developerModal')">&times;</span>
+                        </div>
+                        <div class="modal-body">
+                            <div style="display: flex; align-items: center; margin-bottom: 2rem;">
+                                <div class="developer-photo-large" style="width: 120px; height: 120px; font-size: 2.5rem; margin-right: 2rem;">👨‍💻</div>
+                                <div>
+                                    <h3 style="font-size: 1.8rem; color: #fff; margin-bottom: 0.5rem;">Your Name</h3>
+                                    <p style="color: #667eea; font-size: 1.2rem; margin-bottom: 0.5rem;">Lead Developer</p>
+                                    <p style="color: #888;">Full Stack Development & UI/UX Design</p>
+                                </div>
+                            </div>
+                            
+                            <div class="event-details">
+                                <h3 style="color: #667eea; margin-bottom: 1rem;">About</h3>
+                                <p style="font-size: 1.05rem; line-height: 1.8; color: #c0c0c0; margin-bottom: 2rem;">
+                                    Passionate about creating innovative web solutions with a focus on cybersecurity. 
+                                    Experienced in developing responsive and user-friendly interfaces with modern frameworks.
+                                </p>
+                                
+                                <h3 style="color: #667eea; margin-bottom: 1rem;">Skills</h3>
+                                <div style="display: flex; flex-wrap: wrap; gap: 0.8rem; margin-bottom: 2rem;">
+                                    <span style="padding: 0.5rem 1rem; background: rgba(102, 126, 234, 0.2); border-radius: 20px; font-size: 0.9rem;">HTML/CSS</span>
+                                    <span style="padding: 0.5rem 1rem; background: rgba(102, 126, 234, 0.2); border-radius: 20px; font-size: 0.9rem;">JavaScript</span>
+                                    <span style="padding: 0.5rem 1rem; background: rgba(102, 126, 234, 0.2); border-radius: 20px; font-size: 0.9rem;">React</span>
+                                    <span style="padding: 0.5rem 1rem; background: rgba(102, 126, 234, 0.2); border-radius: 20px; font-size: 0.9rem;">Node.js</span>
+                                    <span style="padding: 0.5rem 1rem; background: rgba(102, 126, 234, 0.2); border-radius: 20px; font-size: 0.9rem;">UI/UX Design</span>
+                                </div>
+                                
+                                <h3 style="color: #667eea; margin-bottom: 1rem;">Contact</h3>
+                                <div class="detail-row">
+                                    <span>Email:</span>
+                                    <span>your.email@example.com</span>
+                                </div>
+                                <div class="detail-row">
+                                    <span>Phone:</span>
+                                    <span>+91 9876543210</span>
+                                </div>
+                                <div class="detail-row">
+                                    <span>LinkedIn:</span>
+                                    <span>linkedin.com/in/yourprofile</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            } else if (developerId === 'developer2') {
+                developerContent = `
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <h2 style="font-size: 2.2rem; margin: 1rem 0; color: #fff;">Co-Developer Profile</h2>
+                            <span class="close" onclick="closeModal('developerModal')">&times;</span>
+                        </div>
+                        <div class="modal-body">
+                            <div style="display: flex; align-items: center; margin-bottom: 2rem;">
+                                <div class="developer-photo-large" style="width: 120px; height: 120px; font-size: 2.5rem; margin-right: 2rem;">👩‍💻</div>
+                                <div>
+                                    <h3 style="font-size: 1.8rem; color: #fff; margin-bottom: 0.5rem;">Team Member 2</h3>
+                                    <p style="color: #667eea; font-size: 1.2rem; margin-bottom: 0.5rem;">Co-Developer</p>
+                                    <p style="color: #888;">Backend Development & Database</p>
+                                </div>
+                            </div>
+                            
+                            <div class="event-details">
+                                <h3 style="color: #667eea; margin-bottom: 1rem;">About</h3>
+                                <p style="font-size: 1.05rem; line-height: 1.8; color: #c0c0c0; margin-bottom: 2rem;">
+                                    Specialized in backend development and database management with a keen interest in cybersecurity.
+                                    Experienced in building secure and scalable server-side applications.
+                                </p>
+                                
+                                <h3 style="color: #667eea; margin-bottom: 1rem;">Skills</h3>
+                                <div style="display: flex; flex-wrap: wrap; gap: 0.8rem; margin-bottom: 2rem;">
+                                    <span style="padding: 0.5rem 1rem; background: rgba(102, 126, 234, 0.2); border-radius: 20px; font-size: 0.9rem;">Python</span>
+                                    <span style="padding: 0.5rem 1rem; background: rgba(102, 126, 234, 0.2); border-radius: 20px; font-size: 0.9rem;">Node.js</span>
+                                    <span style="padding: 0.5rem 1rem; background: rgba(102, 126, 234, 0.2); border-radius: 20px; font-size: 0.9rem;">MongoDB</span>
+                                    <span style="padding: 0.5rem 1rem; background: rgba(102, 126, 234, 0.2); border-radius: 20px; font-size: 0.9rem;">MySQL</span>
+                                    <span style="padding: 0.5rem 1rem; background: rgba(102, 126, 234, 0.2); border-radius: 20px; font-size: 0.9rem;">API Development</span>
+                                </div>
+                                
+                                <h3 style="color: #667eea; margin-bottom: 1rem;">Contact</h3>
+                                <div class="detail-row">
+                                    <span>Email:</span>
+                                    <span>member2@example.com</span>
+                                </div>
+                                <div class="detail-row">
+                                    <span>Phone:</span>
+                                    <span>+91 9876543211</span>
+                                </div>
+                                <div class="detail-row">
+                                    <span>LinkedIn:</span>
+                                    <span>linkedin.com/in/member2</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            } else if (developerId === 'developer3') {
+                developerContent = `
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <h2 style="font-size: 2.2rem; margin: 1rem 0; color: #fff;">Designer Profile</h2>
+                            <span class="close" onclick="closeModal('developerModal')">&times;</span>
+                        </div>
+                        <div class="modal-body">
+                            <div style="display: flex; align-items: center; margin-bottom: 2rem;">
+                                <div class="developer-photo-large" style="width: 120px; height: 120px; font-size: 2.5rem; margin-right: 2rem;">👨‍💻</div>
+                                <div>
+                                    <h3 style="font-size: 1.8rem; color: #fff; margin-bottom: 0.5rem;">Team Member 3</h3>
+                                    <p style="color: #667eea; font-size: 1.2rem; margin-bottom: 0.5rem;">Designer</p>
+                                    <p style="color: #888;">UI/UX Design & Graphics</p>
+                                </div>
+                            </div>
+                            
+                            <div class="event-details">
+                                <h3 style="color: #667eea; margin-bottom: 1rem;">About</h3>
+                                <p style="font-size: 1.05rem; line-height: 1.8; color: #c0c0c0; margin-bottom: 2rem;">
+                                    Creative designer with a passion for creating intuitive and visually appealing user interfaces.
+                                    Specialized in transforming complex ideas into simple and elegant designs.
+                                </p>
+                                
+                                <h3 style="color: #667eea; margin-bottom: 1rem;">Skills</h3>
+                                <div style="display: flex; flex-wrap: wrap; gap: 0.8rem; margin-bottom: 2rem;">
+                                    <span style="padding: 0.5rem 1rem; background: rgba(102, 126, 234, 0.2); border-radius: 20px; font-size: 0.9rem;">Figma</span>
+                                    <span style="padding: 0.5rem 1rem; background: rgba(102, 126, 234, 0.2); border-radius: 20px; font-size: 0.9rem;">Adobe XD</span>
+                                    <span style="padding: 0.5rem 1rem; background: rgba(102, 126, 234, 0.2); border-radius: 20px; font-size: 0.9rem;">Photoshop</span>
+                                    <span style="padding: 0.5rem 1rem; background: rgba(102, 126, 234, 0.2); border-radius: 20px; font-size: 0.9rem;">Illustrator</span>
+                                    <span style="padding: 0.5rem 1rem; background: rgba(102, 126, 234, 0.2); border-radius: 20px; font-size: 0.9rem;">Prototyping</span>
+                                </div>
+                                
+                                <h3 style="color: #667eea; margin-bottom: 1rem;">Contact</h3>
+                                <div class="detail-row">
+                                    <span>Email:</span>
+                                    <span>member3@example.com</span>
+                                </div>
+                                <div class="detail-row">
+                                    <span>Phone:</span>
+                                    <span>+91 9876543212</span>
+                                </div>
+                                <div class="detail-row">
+                                    <span>LinkedIn:</span>
+                                    <span>linkedin.com/in/member3</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            } else if (developerId === 'developer4') {
+                developerContent = `
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <h2 style="font-size: 2.2rem; margin: 1rem 0; color: #fff;">Security Analyst Profile</h2>
+                            <span class="close" onclick="closeModal('developerModal')">&times;</span>
+                        </div>
+                        <div class="modal-body">
+                            <div style="display: flex; align-items: center; margin-bottom: 2rem;">
+                                <div class="developer-photo-large" style="width: 120px; height: 120px; font-size: 2.5rem; margin-right: 2rem;">👩‍💻</div>
+                                <div>
+                                    <h3 style="font-size: 1.8rem; color: #fff; margin-bottom: 0.5rem;">Team Member 4</h3>
+                                    <p style="color: #667eea; font-size: 1.2rem; margin-bottom: 0.5rem;">Security Analyst</p>
+                                    <p style="color: #888;">Security Testing & Vulnerability Assessment</p>
+                                </div>
+                            </div>
+                            
+                            <div class="event-details">
+                                <h3 style="color: #667eea; margin-bottom: 1rem;">About</h3>
+                                <p style="font-size: 1.05rem; line-height: 1.8; color: #c0c0c0; margin-bottom: 2rem;">
+                                    Security-focused developer with expertise in identifying and mitigating vulnerabilities in web applications.
+                                    Passionate about ethical hacking and implementing robust security measures.
+                                </p>
+                                
+                                <h3 style="color: #667eea; margin-bottom: 1rem;">Skills</h3>
+                                <div style="display: flex; flex-wrap: wrap; gap: 0.8rem; margin-bottom: 2rem;">
+                                    <span style="padding: 0.5rem 1rem; background: rgba(102, 126, 234, 0.2); border-radius: 20px; font-size: 0.9rem;">Penetration Testing</span>
+                                    <span style="padding: 0.5rem 1rem; background: rgba(102, 126, 234, 0.2); border-radius: 20px; font-size: 0.9rem;">Vulnerability Assessment</span>
+                                    <span style="padding: 0.5rem 1rem; background: rgba(102, 126, 234, 0.2); border-radius: 20px; font-size: 0.9rem;">OWASP Top 10</span>
+                                    <span style="padding: 0.5rem 1rem; background: rgba(102, 126, 234, 0.2); border-radius: 20px; font-size: 0.9rem;">Burp Suite</span>
+                                    <span style="padding: 0.5rem 1rem; background: rgba(102, 126, 234, 0.2); border-radius: 20px; font-size: 0.9rem;">Metasploit</span>
+                                </div>
+                                
+                                <h3 style="color: #667eea; margin-bottom: 1rem;">Contact</h3>
+                                <div class="detail-row">
+                                    <span>Email:</span>
+                                    <span>member4@example.com</span>
+                                </div>
+                                <div class="detail-row">
+                                    <span>Phone:</span>
+                                    <span>+91 9876543213</span>
+                                </div>
+                                <div class="detail-row">
+                                    <span>LinkedIn:</span>
+                                    <span>linkedin.com/in/member4</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }
+            
+            modal.innerHTML = developerContent;
+            document.body.appendChild(modal);
+            document.body.style.overflow = 'hidden';
+        }
+
+        // Close modal when clicking outside
+        window.onclick = function(event) {
+            const modals = document.getElementsByClassName('modal');
+            for (let modal of modals) {
+                if (event.target == modal) {
+                    modal.style.display = 'none';
+                    document.body.style.overflow = 'auto';
+                }
+            }
+        }
+
+        // Smooth Scrolling
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+
+        // Resize Handler
+        window.addEventListener('resize', () => {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        });
+
+        // Scroll Animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -100px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.animation = 'fadeInUp 0.8s ease-out forwards';
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.event-card, .workshop-card, .developer-card').forEach(el => {
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>

@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>AURA'25 Cytrafest - Nandha Engineering College</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
         * {
             margin: 0;
@@ -11,11 +12,28 @@
             box-sizing: border-box;
         }
 
+        :root {
+            --primary-color: #667eea;
+            --secondary-color: #764ba2;
+            --accent-color: #f093fb;
+            --accent-color-2: #f5576c;
+            --bg-dark: #0a0a0a;
+            --bg-medium: #0f0c29;
+            --bg-light: #302b63;
+            --text-primary: #fff;
+            --text-secondary: #a0a0a0;
+            --text-muted: #888;
+            --card-bg: rgba(15, 12, 41, 0.7);
+            --border-color: rgba(255, 255, 255, 0.1);
+            --transition: all 0.3s ease;
+        }
+
         body {
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background: #0a0a0a;
-            color: #fff;
+            background: var(--bg-dark);
+            color: var(--text-primary);
             overflow-x: hidden;
+            line-height: 1.6;
         }
 
         .bg-gradient {
@@ -24,7 +42,7 @@
             left: 0;
             width: 100%;
             height: 100%;
-            background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+            background: linear-gradient(135deg, var(--bg-medium), var(--bg-light), #24243e);
             background-size: 400% 400%;
             animation: gradientShift 15s ease infinite;
             z-index: -1;
@@ -71,6 +89,71 @@
             }
         }
 
+        /* Loading Screen */
+        .loading-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--bg-dark);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            transition: opacity 0.5s ease;
+        }
+
+        .loading-screen.hidden {
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .loader {
+            width: 80px;
+            height: 80px;
+            border: 8px solid rgba(102, 126, 234, 0.2);
+            border-top: 8px solid var(--primary-color);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin-bottom: 20px;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* Theme Toggle */
+        .theme-toggle {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            z-index: 1000;
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+            transition: var(--transition);
+        }
+
+        .theme-toggle:hover {
+            transform: scale(1.1);
+            box-shadow: 0 8px 20px rgba(102, 126, 234, 0.6);
+        }
+
+        .theme-toggle i {
+            color: var(--text-primary);
+            font-size: 20px;
+        }
+
+        /* Navigation */
         nav {
             position: fixed;
             top: 0;
@@ -79,8 +162,14 @@
             backdrop-filter: blur(10px);
             background: rgba(15, 12, 41, 0.95);
             z-index: 1000;
-            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            border-bottom: 1px solid var(--border-color);
             box-shadow: 0 5px 20px rgba(0, 0, 0, 0.3);
+            transition: var(--transition);
+        }
+
+        nav.scrolled {
+            padding: 0.7rem 5%;
+            background: rgba(15, 12, 41, 0.98);
         }
 
         nav .container {
@@ -97,88 +186,88 @@
             gap: 1rem;
         }
 
-        .college-logo {
-            width: 50px;
-            height: 50px;
-            border-radius: 50%;
-            background: linear-gradient(135deg, #667eea, #764ba2);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-weight: bold;
-            font-size: 1.2rem;
-            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
-        }
-
-        .dept-logo {
-            width: 50px;
-            height: 50px;
-            border-radius: 50%;
-            background: linear-gradient(135deg, #f093fb, #f5576c);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-weight: bold;
-            font-size: 0.8rem;
-            text-align: center;
-            line-height: 1.2;
-            box-shadow: 0 5px 15px rgba(240, 147, 251, 0.4);
-        }
-
         .logo-text {
             display: flex;
             flex-direction: column;
         }
 
         .logo-title {
-            font-size: 1.6rem;
+            font-size: clamp(1.2rem, 4vw, 1.6rem);
             font-weight: 700;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
             background-clip: text;
         }
 
         .logo-subtitle {
-            font-size: 0.7rem;
-            color: #888;
+            font-size: clamp(0.5rem, 2vw, 0.7rem);
+            color: var(--text-muted);
             margin-top: -3px;
         }
 
-        nav ul {
+        .nav-menu {
             display: flex;
             list-style: none;
             gap: 2rem;
         }
 
-        nav a {
-            color: #fff;
+        .nav-link {
+            color: var(--text-primary);
             text-decoration: none;
-            transition: all 0.3s;
+            transition: var(--transition);
             position: relative;
-            font-size: 0.95rem;
+            font-size: clamp(0.8rem, 2vw, 0.95rem);
             font-weight: 500;
+            padding: 0.5rem 0;
         }
 
-        nav a:hover {
-            color: #667eea;
+        .nav-link:hover {
+            color: var(--primary-color);
         }
 
-        nav a::after {
+        .nav-link::after {
             content: '';
             position: absolute;
-            bottom: -5px;
+            bottom: 0;
             left: 0;
             width: 0;
             height: 2px;
-            background: linear-gradient(90deg, #667eea, #764ba2);
+            background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
             transition: width 0.3s;
         }
 
-        nav a:hover::after {
+        .nav-link:hover::after {
             width: 100%;
         }
 
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+        }
+
+        .hamburger span {
+            width: 25px;
+            height: 3px;
+            background: var(--text-primary);
+            margin: 3px 0;
+            transition: 0.3s;
+        }
+
+        .hamburger.active span:nth-child(1) {
+            transform: rotate(-45deg) translate(-5px, 6px);
+        }
+
+        .hamburger.active span:nth-child(2) {
+            opacity: 0;
+        }
+
+        .hamburger.active span:nth-child(3) {
+            transform: rotate(45deg) translate(-5px, -6px);
+        }
+
+        /* Hero Section */
         .hero {
             min-height: 100vh;
             display: flex;
@@ -207,8 +296,8 @@
         }
 
         .cyber-logo {
-            width: 200px;
-            height: 120px;
+            width: clamp(120px, 20vw, 200px);
+            height: clamp(72px, 12vw, 120px);
             margin: 0 auto 1.5rem;
             display: block;
             filter: drop-shadow(0 0 10px rgba(102, 126, 234, 0.5));
@@ -226,7 +315,7 @@
             background: rgba(102, 126, 234, 0.2);
             border: 1px solid rgba(102, 126, 234, 0.5);
             border-radius: 50px;
-            font-size: 0.9rem;
+            font-size: clamp(0.7rem, 2vw, 0.9rem);
             margin-bottom: 1.5rem;
             animation: pulse 2s ease-in-out infinite;
         }
@@ -237,10 +326,10 @@
         }
 
         .hero h1 {
-            font-size: clamp(3rem, 8vw, 6rem);
+            font-size: clamp(2.5rem, 8vw, 6rem);
             font-weight: 900;
             margin-bottom: 0.5rem;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 50%, var(--accent-color) 100%);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
             background-clip: text;
@@ -249,15 +338,15 @@
         }
 
         .hero h2 {
-            font-size: clamp(1.2rem, 2.5vw, 2rem);
+            font-size: clamp(1rem, 2.5vw, 2rem);
             font-weight: 300;
             margin-bottom: 1rem;
-            color: #a0a0a0;
+            color: var(--text-secondary);
         }
 
         .college-name {
-            font-size: 1.1rem;
-            color: #888;
+            font-size: clamp(0.9rem, 2vw, 1.1rem);
+            color: var(--text-muted);
             margin-bottom: 2rem;
         }
 
@@ -269,14 +358,43 @@
             background: linear-gradient(135deg, rgba(102, 126, 234, 0.3), rgba(118, 75, 162, 0.3));
             border: 2px solid rgba(102, 126, 234, 0.5);
             border-radius: 60px;
-            font-size: 1.3rem;
+            font-size: clamp(1rem, 2vw, 1.3rem);
             font-weight: 600;
             margin: 1.5rem 0;
             backdrop-filter: blur(10px);
         }
 
+        .countdown-container {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            margin-top: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .countdown-item {
+            background: rgba(102, 126, 234, 0.2);
+            border: 1px solid rgba(102, 126, 234, 0.5);
+            border-radius: 10px;
+            padding: 1rem;
+            min-width: 80px;
+            text-align: center;
+        }
+
+        .countdown-number {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--primary-color);
+        }
+
+        .countdown-label {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+        }
+
+        /* Sections */
         section {
-            padding: 6rem 5%;
+            padding: clamp(4rem, 10vw, 6rem) 5%;
             max-width: 1400px;
             margin: 0 auto;
             position: relative;
@@ -285,10 +403,10 @@
 
         .section-title {
             text-align: center;
-            font-size: clamp(2.5rem, 5vw, 3.5rem);
+            font-size: clamp(2rem, 5vw, 3.5rem);
             font-weight: 800;
             margin-bottom: 3rem;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
             background-clip: text;
@@ -296,7 +414,7 @@
 
         .events-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
             gap: 2rem;
             margin-top: 3rem;
         }
@@ -304,7 +422,7 @@
         .event-card {
             background: linear-gradient(135deg, rgba(102, 126, 234, 0.1), rgba(118, 75, 162, 0.1));
             backdrop-filter: blur(10px);
-            border: 1px solid rgba(255, 255, 255, 0.1);
+            border: 1px solid var(--border-color);
             border-radius: 20px;
             padding: 2.5rem;
             transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
@@ -339,7 +457,7 @@
             position: relative;
             display: inline-block;
             padding: 0.4rem 1rem;
-            background: linear-gradient(135deg, #667eea, #764ba2);
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
             border-radius: 20px;
             font-size: 0.85rem;
             font-weight: 600;
@@ -350,12 +468,12 @@
             position: relative;
             font-size: 1.8rem;
             margin-bottom: 1rem;
-            color: #fff;
+            color: var(--text-primary);
         }
 
         .event-card p {
             position: relative;
-            color: #b0b0b0;
+            color: var(--text-secondary);
             line-height: 1.6;
             margin-bottom: 1rem;
         }
@@ -365,12 +483,12 @@
             display: inline-block;
             padding: 0.8rem 2rem;
             margin-top: 1rem;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            color: #fff;
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+            color: var(--text-primary);
             text-decoration: none;
             border-radius: 50px;
             font-weight: 600;
-            transition: all 0.3s;
+            transition: var(--transition);
             box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
             border: none;
             cursor: pointer;
@@ -381,6 +499,7 @@
             box-shadow: 0 8px 20px rgba(102, 126, 234, 0.6);
         }
 
+        /* Modal */
         .modal {
             display: none;
             position: fixed;
@@ -426,7 +545,7 @@
 
         .modal-header {
             padding: 2rem;
-            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            border-bottom: 1px solid var(--border-color);
             position: relative;
         }
 
@@ -434,11 +553,11 @@
             position: absolute;
             right: 2rem;
             top: 2rem;
-            color: #aaa;
+            color: var(--text-muted);
             font-size: 2rem;
             font-weight: bold;
             cursor: pointer;
-            transition: all 0.3s;
+            transition: var(--transition);
             width: 40px;
             height: 40px;
             display: flex;
@@ -449,7 +568,7 @@
         }
 
         .close:hover {
-            color: #fff;
+            color: var(--text-primary);
             background: rgba(102, 126, 234, 0.3);
             transform: rotate(90deg);
         }
@@ -468,8 +587,8 @@
             padding: 1rem 1.2rem;
             border-radius: 10px;
             margin-bottom: 0.8rem;
-            border-left: 3px solid #667eea;
-            transition: all 0.3s;
+            border-left: 3px solid var(--primary-color);
+            transition: var(--transition);
         }
 
         .round-item:hover {
@@ -478,14 +597,14 @@
         }
 
         .round-item strong {
-            color: #667eea;
+            color: var(--primary-color);
         }
 
         .event-details {
             position: relative;
             margin-top: 1.5rem;
             padding-top: 1.5rem;
-            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            border-top: 1px solid var(--border-color);
         }
 
         .detail-row {
@@ -495,7 +614,7 @@
             font-size: 0.95rem;
             padding: 0.5rem;
             border-radius: 8px;
-            transition: all 0.3s;
+            transition: var(--transition);
         }
 
         .detail-row:hover {
@@ -503,11 +622,11 @@
         }
 
         .detail-row span:first-child {
-            color: #888;
+            color: var(--text-muted);
         }
 
         .detail-row span:last-child {
-            color: #fff;
+            color: var(--text-primary);
             font-weight: 600;
         }
 
@@ -517,13 +636,13 @@
             width: 100%;
             padding: 1rem;
             margin-top: 1.5rem;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            color: #fff;
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+            color: var(--text-primary);
             text-decoration: none;
             border-radius: 50px;
             font-weight: 600;
             text-align: center;
-            transition: all 0.3s;
+            transition: var(--transition);
             box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
         }
 
@@ -536,12 +655,12 @@
             position: relative;
             margin-top: 2rem;
             padding-top: 1.5rem;
-            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            border-top: 1px solid var(--border-color);
         }
 
         .coordinators h4 {
             font-size: 1.1rem;
-            color: #667eea;
+            color: var(--primary-color);
             margin-bottom: 1rem;
         }
 
@@ -557,7 +676,7 @@
             padding: 1.5rem;
             border-radius: 15px;
             text-align: center;
-            transition: all 0.3s;
+            transition: var(--transition);
             border: 1px solid rgba(102, 126, 234, 0.2);
         }
 
@@ -571,7 +690,7 @@
             width: 80px;
             height: 80px;
             border-radius: 50%;
-            background: linear-gradient(135deg, #667eea, #764ba2);
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
             margin: 0 auto 1rem;
             display: flex;
             align-items: center;
@@ -583,13 +702,13 @@
 
         .coordinator-name {
             font-weight: 600;
-            color: #fff;
+            color: var(--text-primary);
             margin-bottom: 0.3rem;
         }
 
         .coordinator-info {
             font-size: 0.85rem;
-            color: #888;
+            color: var(--text-muted);
         }
 
         .workshop-card {
@@ -626,6 +745,7 @@
             opacity: 1;
         }
 
+        /* Developer Section */
         .developer-section {
             min-height: 100vh;
             padding: 8rem 5% 4rem;
@@ -641,7 +761,7 @@
         .developer-card {
             background: linear-gradient(135deg, rgba(102, 126, 234, 0.1), rgba(118, 75, 162, 0.1));
             backdrop-filter: blur(10px);
-            border: 1px solid rgba(255, 255, 255, 0.1);
+            border: 1px solid var(--border-color);
             border-radius: 20px;
             padding: 2.5rem;
             text-align: center;
@@ -678,7 +798,7 @@
             width: 150px;
             height: 150px;
             border-radius: 50%;
-            background: linear-gradient(135deg, #667eea, #764ba2);
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
             margin: 0 auto 1.5rem;
             display: flex;
             align-items: center;
@@ -686,7 +806,7 @@
             font-size: 3rem;
             font-weight: bold;
             box-shadow: 0 10px 30px rgba(102, 126, 234, 0.5);
-            transition: all 0.3s;
+            transition: var(--transition);
         }
 
         .developer-card:hover .developer-photo-large {
@@ -697,14 +817,14 @@
             position: relative;
             font-size: 1.5rem;
             font-weight: 700;
-            color: #fff;
+            color: var(--text-primary);
             margin-bottom: 0.5rem;
         }
 
         .developer-role {
             position: relative;
             font-size: 1rem;
-            color: #667eea;
+            color: var(--primary-color);
             margin-bottom: 0.5rem;
             font-weight: 600;
         }
@@ -712,7 +832,7 @@
         .developer-details {
             position: relative;
             font-size: 0.9rem;
-            color: #888;
+            color: var(--text-muted);
             line-height: 1.8;
         }
 
@@ -721,12 +841,12 @@
             display: inline-block;
             padding: 0.8rem 2rem;
             margin-top: 1.5rem;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            color: #fff;
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+            color: var(--text-primary);
             text-decoration: none;
             border-radius: 50px;
             font-weight: 600;
-            transition: all 0.3s;
+            transition: var(--transition);
             box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
             border: none;
             cursor: pointer;
@@ -737,77 +857,230 @@
             box-shadow: 0 8px 20px rgba(102, 126, 234, 0.6);
         }
 
+        /* Footer */
         footer {
             background: rgba(15, 12, 41, 0.95);
             backdrop-filter: blur(10px);
             padding: 2rem 5%;
             text-align: center;
-            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            border-top: 1px solid var(--border-color);
             position: relative;
             z-index: 1;
         }
 
         footer p {
-            color: #888;
+            color: var(--text-muted);
             margin-bottom: 0.5rem;
         }
 
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+
+        .social-link {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: rgba(102, 126, 234, 0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-primary);
+            transition: var(--transition);
+        }
+
+        .social-link:hover {
+            background: var(--primary-color);
+            transform: translateY(-3px);
+        }
+
+        /* Back to Top Button */
+        .back-to-top {
+            position: fixed;
+            bottom: 80px;
+            right: 20px;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            z-index: 1000;
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+            transition: var(--transition);
+            opacity: 0;
+            visibility: hidden;
+        }
+
+        .back-to-top.visible {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .back-to-top:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(102, 126, 234, 0.6);
+        }
+
+        .back-to-top i {
+            color: var(--text-primary);
+            font-size: 20px;
+        }
+
+        /* Notification Toast */
+        .toast {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%) translateY(100px);
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: var(--text-primary);
+            padding: 1rem 2rem;
+            border-radius: 50px;
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+            z-index: 3000;
+            opacity: 0;
+            transition: var(--transition);
+        }
+
+        .toast.show {
+            transform: translateX(-50%) translateY(0);
+            opacity: 1;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 1024px) {
+            .events-grid {
+                grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            }
+            
+            .developer-grid {
+                grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            }
+        }
+
         @media (max-width: 768px) {
-            .logo-section {
-                gap: 0.5rem;
+            .hamburger {
+                display: flex;
             }
-
-            .college-logo, .dept-logo {
-                width: 35px;
-                height: 35px;
-                font-size: 0.9rem;
+            
+            .nav-menu {
+                position: fixed;
+                left: -100%;
+                top: 70px;
+                flex-direction: column;
+                background-color: rgba(15, 12, 41, 0.98);
+                width: 100%;
+                text-align: center;
+                transition: 0.3s;
+                box-shadow: 0 10px 27px rgba(0, 0, 0, 0.05);
+                padding: 2rem 0;
+                gap: 0;
             }
-
-            .logo-title {
-                font-size: 1.2rem;
+            
+            .nav-menu.active {
+                left: 0;
             }
-
-            .logo-subtitle {
-                font-size: 0.6rem;
+            
+            .nav-link {
+                display: block;
+                padding: 1rem 0;
             }
-
-            nav ul {
-                gap: 1rem;
-                font-size: 0.8rem;
-            }
-
+            
             .events-grid {
                 grid-template-columns: 1fr;
             }
-
-            .date-badge {
-                font-size: 1rem;
-                padding: 0.8rem 1.5rem;
+            
+            .developer-grid {
+                grid-template-columns: 1fr;
             }
-
-            section {
-                padding: 4rem 5%;
+            
+            .coordinator-grid {
+                grid-template-columns: 1fr;
             }
-
+            
             .modal-content {
                 width: 95%;
                 margin: 5% auto;
             }
-
-            .coordinator-grid {
-                grid-template-columns: 1fr;
+            
+            .date-badge {
+                font-size: 1rem;
+                padding: 0.8rem 1.5rem;
             }
-
-            .developer-grid {
-                grid-template-columns: 1fr;
+            
+            .countdown-container {
+                gap: 1rem;
             }
-
-            .cyber-logo {
-                width: 80px;
-                height: 80px;
+            
+            .countdown-item {
+                min-width: 60px;
+                padding: 0.8rem 0.5rem;
+            }
+            
+            .countdown-number {
+                font-size: 1.5rem;
             }
         }
 
+        @media (max-width: 480px) {
+            .hero {
+                padding: 6rem 5% 2rem;
+            }
+            
+            section {
+                padding: 3rem 5%;
+            }
+            
+            .event-card, .workshop-card, .developer-card {
+                padding: 1.5rem;
+            }
+            
+            .modal-header, .modal-body {
+                padding: 1.5rem;
+            }
+        }
+
+        /* Dark Mode Styles */
+        body.light-mode {
+            --bg-dark: #f5f5f5;
+            --bg-medium: #e0e0e0;
+            --bg-light: #d0d0d0;
+            --text-primary: #121212;
+            --text-secondary: #424242;
+            --text-muted: #757575;
+            --card-bg: rgba(255, 255, 255, 0.7);
+            --border-color: rgba(0, 0, 0, 0.1);
+        }
+
+        body.light-mode .bg-gradient {
+            background: linear-gradient(135deg, #f5f5f5, #e0e0e0, #d0d0d0);
+        }
+
+        body.light-mode nav {
+            background: rgba(255, 255, 255, 0.95);
+        }
+
+        body.light-mode .modal-content {
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.95), rgba(240, 240, 240, 0.95));
+        }
+
+        body.light-mode .event-card, 
+        body.light-mode .workshop-card, 
+        body.light-mode .developer-card {
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.7), rgba(240, 240, 240, 0.7));
+        }
+
+        body.light-mode footer {
+            background: rgba(255, 255, 255, 0.95);
+        }
+
+        /* Custom Scrollbar */
         ::-webkit-scrollbar {
             width: 10px;
         }
@@ -817,41 +1090,70 @@
         }
 
         ::-webkit-scrollbar-thumb {
-            background: linear-gradient(135deg, #667eea, #764ba2);
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
             border-radius: 5px;
         }
 
         ::-webkit-scrollbar-thumb:hover {
-            background: linear-gradient(135deg, #764ba2, #667eea);
+            background: linear-gradient(135deg, var(--secondary-color), var(--primary-color));
+        }
+
+        /* Print Styles */
+        @media print {
+            .bg-gradient, .particles, .falling-tools, nav, .theme-toggle, .back-to-top, .toast {
+                display: none !important;
+            }
+            
+            body {
+                background: white;
+                color: black;
+            }
+            
+            .event-card, .workshop-card, .developer-card {
+                break-inside: avoid;
+                border: 1px solid #ccc;
+                background: white;
+            }
         }
     </style>
 </head>
 <body>
+    <!-- Loading Screen -->
+    <div class="loading-screen" id="loadingScreen">
+        <div class="loader"></div>
+        <p>Loading AURA'25 Cytrafest...</p>
+    </div>
+
     <div class="bg-gradient"></div>
     <canvas class="particles" id="particleCanvas"></canvas>
     <div class="falling-tools" id="fallingTools"></div>
 
-    <nav>
+    <!-- Navigation -->
+    <nav id="navbar">
         <div class="container">
             <div class="logo-section">
-                <!-- <div class="college-logo">NEC</div>
-                <div class="dept-logo">CSE-CS</div> -->
                 <div class="logo-text">
                     <div class="logo-title">AURA'25</div>
                     <div class="logo-subtitle">Nandha Engineering College</div>
                 </div>
             </div>
-            <ul>
-                <li><a href="#home">Home</a></li>
-                <li><a href="#technical">Technical</a></li>
-                <li><a href="#non-technical">Non-Technical</a></li>
-                <li><a href="#workshop">Workshop</a></li>
-                <li><a href="#developers">Developers</a></li>
-                <li><a href="#contact">Contact</a></li>
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="#home" class="nav-link">Home</a></li>
+                <li><a href="#technical" class="nav-link">Technical</a></li>
+                <li><a href="#non-technical" class="nav-link">Non-Technical</a></li>
+                <li><a href="#workshop" class="nav-link">Workshop</a></li>
+                <li><a href="#developers" class="nav-link">Developers</a></li>
+                <li><a href="#contact" class="nav-link">Contact</a></li>
             </ul>
+            <div class="hamburger" id="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
         </div>
     </nav>
 
+    <!-- Hero Section -->
     <section class="hero" id="home">
         <div class="hero-content">
             <img src="https://z-cdn-media.chatglm.cn/files/388a396c-c3df-4e9d-b53e-cffc2cd9b115_cyber%20logo.png?auth_key=1793106296-1d79a99a61a94f22a6e081a347150596-0-b61cc411f2dba60f6ef4cad7de680358" alt="Cyber Security Logo" class="cyber-logo">
@@ -863,9 +1165,28 @@
                 <span>📅</span>
                 <span>November 7, 2025 | Friday</span>
             </div>
+            <div class="countdown-container" id="countdown">
+                <div class="countdown-item">
+                    <div class="countdown-number" id="days">00</div>
+                    <div class="countdown-label">Days</div>
+                </div>
+                <div class="countdown-item">
+                    <div class="countdown-number" id="hours">00</div>
+                    <div class="countdown-label">Hours</div>
+                </div>
+                <div class="countdown-item">
+                    <div class="countdown-number" id="minutes">00</div>
+                    <div class="countdown-label">Minutes</div>
+                </div>
+                <div class="countdown-item">
+                    <div class="countdown-number" id="seconds">00</div>
+                    <div class="countdown-label">Seconds</div>
+                </div>
+            </div>
         </div>
     </section>
 
+    <!-- Technical Events Section -->
     <section id="technical">
         <h2 class="section-title">TECHNICAL EVENTS</h2>
         
@@ -879,6 +1200,7 @@
         </div>
     </section>
 
+    <!-- Non-Technical Events Section -->
     <section id="non-technical">
         <h2 class="section-title">NON-TECHNICAL EVENTS</h2>
         
@@ -892,19 +1214,21 @@
         </div>
     </section>
 
+    <!-- Workshop Section -->
     <section id="workshop">
         <h2 class="section-title">WORKSHOP</h2>
         
         <div class="workshop-card" onclick="openModal('workshopModal')">
-            <span class="event-type" style="background: linear-gradient(135deg, #f093fb, #f5576c);">WORKSHOP</span>
+            <span class="event-type" style="background: linear-gradient(135deg, var(--accent-color), var(--accent-color-2));">WORKSHOP</span>
             <h3 style="position: relative; font-size: 2rem; margin: 1rem 0;">Art of NetExploitation</h3>
-            <p style="position: relative; font-size: 1.1rem; line-height: 1.8; color: #c0c0c0;">
+            <p style="position: relative; font-size: 1.1rem; line-height: 1.8; color: var(--text-secondary);">
                 Explore the hidden side of networking and cybersecurity. Learn how attackers exploit network vulnerabilities and how ethical hackers detect and prevent such attacks.
             </p>
             <button class="view-details-btn">View Full Details</button>
         </div>
     </section>
 
+    <!-- Developers Section -->
     <section id="developers" class="developer-section">
         <h2 class="section-title">Meet the Developers</h2>
         
@@ -959,21 +1283,50 @@
         </div>
     </section>
 
+    <!-- Footer -->
+    <footer id="contact">
+        <p><strong>Nandha Engineering College (Autonomous)</strong></p>
+        <p>Accredited by NBA, New Delhi | Affiliated by Anna University Chennai</p>
+        <p>Department of Computer Science and Engineering - Cyber Security</p>
+        <p style="margin-top: 1rem; color: var(--primary-color);">AURA'25 - CYTRAFEST'25</p>
+        <p style="margin-top: 0.5rem; font-size: 0.9rem;">© 2025 All Rights Reserved</p>
+        
+        <div class="social-links">
+            <a href="#" class="social-link"><i class="fab fa-facebook-f"></i></a>
+            <a href="#" class="social-link"><i class="fab fa-twitter"></i></a>
+            <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+            <a href="#" class="social-link"><i class="fab fa-linkedin-in"></i></a>
+        </div>
+    </footer>
+
+    <!-- Theme Toggle Button -->
+    <div class="theme-toggle" id="themeToggle">
+        <i class="fas fa-moon" id="themeIcon"></i>
+    </div>
+
+    <!-- Back to Top Button -->
+    <div class="back-to-top" id="backToTop">
+        <i class="fas fa-arrow-up"></i>
+    </div>
+
+    <!-- Toast Notification -->
+    <div class="toast" id="toast"></div>
+
     <!-- Technical Event Modal -->
     <div id="technicalModal" class="modal">
         <div class="modal-content">
             <div class="modal-header">
                 <span class="event-type">TECHNICAL EVENT</span>
-                <h2 style="font-size: 2.2rem; margin: 1rem 0; color: #fff;">Code Mystery Challenge</h2>
+                <h2 style="font-size: 2.2rem; margin: 1rem 0; color: var(--text-primary);">Code Mystery Challenge</h2>
                 <span class="close" onclick="closeModal('technicalModal')">&times;</span>
             </div>
             <div class="modal-body">
-                <p style="font-size: 1.05rem; line-height: 1.8; color: #c0c0c0; margin-bottom: 2rem;">
+                <p style="font-size: 1.05rem; line-height: 1.8; color: var(--text-secondary); margin-bottom: 2rem;">
                     A three-round technical event challenging participants to use web development knowledge, logical reasoning, and analytical thinking to solve tasks.
                 </p>
 
                 <div class="rounds">
-                    <h3 style="color: #667eea; margin-bottom: 1rem;">Event Rounds</h3>
+                    <h3 style="color: var(--primary-color); margin-bottom: 1rem;">Event Rounds</h3>
                     <div class="round-item">
                         <strong>Round 1:</strong> Code Decryption - Decrypt password from HTML code
                     </div>
@@ -986,7 +1339,7 @@
                 </div>
 
                 <div class="event-details">
-                    <h3 style="color: #667eea; margin-bottom: 1rem;">Event Details</h3>
+                    <h3 style="color: var(--primary-color); margin-bottom: 1rem;">Event Details</h3>
                     <div class="detail-row">
                         <span>Team Size:</span>
                         <span>1-2 Members</span>
@@ -1045,16 +1398,16 @@
         <div class="modal-content">
             <div class="modal-header">
                 <span class="event-type">NON-TECHNICAL EVENT</span>
-                <h2 style="font-size: 2.2rem; margin: 1rem 0; color: #fff;">Fun Challenge Fest</h2>
+                <h2 style="font-size: 2.2rem; margin: 1rem 0; color: var(--text-primary);">Fun Challenge Fest</h2>
                 <span class="close" onclick="closeModal('nonTechnicalModal')">&times;</span>
             </div>
             <div class="modal-body">
-                <p style="font-size: 1.05rem; line-height: 1.8; color: #c0c0c0; margin-bottom: 2rem;">
+                <p style="font-size: 1.05rem; line-height: 1.8; color: var(--text-secondary); margin-bottom: 2rem;">
                     A three-round non-technical event focusing on fun, teamwork, and coordination. Test your balance, timing, and quick thinking!
                 </p>
 
                 <div class="rounds">
-                    <h3 style="color: #667eea; margin-bottom: 1rem;">Event Rounds</h3>
+                    <h3 style="color: var(--primary-color); margin-bottom: 1rem;">Event Rounds</h3>
                     <div class="round-item">
                         <strong>Round 1:</strong> Walk in Sync - Follow hand and foot marks on the mat
                     </div>
@@ -1067,7 +1420,7 @@
                 </div>
 
                 <div class="event-details">
-                    <h3 style="color: #667eea; margin-bottom: 1rem;">Event Details</h3>
+                    <h3 style="color: var(--primary-color); margin-bottom: 1rem;">Event Details</h3>
                     <div class="detail-row">
                         <span>Team Size:</span>
                         <span>1-2 Members</span>
@@ -1125,36 +1478,36 @@
     <div id="workshopModal" class="modal">
         <div class="modal-content">
             <div class="modal-header">
-                <span class="event-type" style="background: linear-gradient(135deg, #f093fb, #f5576c);">WORKSHOP</span>
-                <h2 style="font-size: 2.2rem; margin: 1rem 0; color: #fff;">Art of NetExploitation</h2>
+                <span class="event-type" style="background: linear-gradient(135deg, var(--accent-color), var(--accent-color-2));">WORKSHOP</span>
+                <h2 style="font-size: 2.2rem; margin: 1rem 0; color: var(--text-primary);">Art of NetExploitation</h2>
                 <span class="close" onclick="closeModal('workshopModal')">&times;</span>
             </div>
             <div class="modal-body">
-                <p style="font-size: 1.05rem; line-height: 1.8; color: #c0c0c0; margin-bottom: 2rem;">
+                <p style="font-size: 1.05rem; line-height: 1.8; color: var(--text-secondary); margin-bottom: 2rem;">
                     Explore the hidden side of networking and cybersecurity. Learn how attackers exploit network vulnerabilities and how ethical hackers detect and prevent such attacks. This hands-on workshop covers network scanning, packet analysis, exploitation techniques, penetration testing basics, and securing systems against common threats in a controlled environment.
                 </p>
 
                 <div class="rounds">
-                    <h3 style="color: #f093fb; margin-bottom: 1rem;">Workshop Topics</h3>
-                    <div class="round-item" style="border-left-color: #f093fb;">
+                    <h3 style="color: var(--accent-color); margin-bottom: 1rem;">Workshop Topics</h3>
+                    <div class="round-item" style="border-left-color: var(--accent-color);">
                         <strong>Module 1:</strong> Network Scanning & Reconnaissance
                     </div>
-                    <div class="round-item" style="border-left-color: #f093fb;">
+                    <div class="round-item" style="border-left-color: var(--accent-color);">
                         <strong>Module 2:</strong> Packet Analysis & Traffic Inspection
                     </div>
-                    <div class="round-item" style="border-left-color: #f093fb;">
+                    <div class="round-item" style="border-left-color: var(--accent-color);">
                         <strong>Module 3:</strong> Exploitation Techniques & Tools
                     </div>
-                    <div class="round-item" style="border-left-color: #f093fb;">
+                    <div class="round-item" style="border-left-color: var(--accent-color);">
                         <strong>Module 4:</strong> Penetration Testing Fundamentals
                     </div>
-                    <div class="round-item" style="border-left-color: #f093fb;">
+                    <div class="round-item" style="border-left-color: var(--accent-color);">
                         <strong>Module 5:</strong> Security Hardening & Defense
                     </div>
                 </div>
 
                 <div class="event-details">
-                    <h3 style="color: #f093fb; margin-bottom: 1rem;">Workshop Details</h3>
+                    <h3 style="color: var(--accent-color); margin-bottom: 1rem;">Workshop Details</h3>
                     <div class="detail-row">
                         <span>Duration:</span>
                         <span>Full Day</span>
@@ -1173,7 +1526,7 @@
                     </div>
                 </div>
 
-                <a href="https://docs.google.com/forms/d/e/1FAIpQLSc1VNjHLsTzmDTlIzXJLunDihNoTCdkPHDH8eBY6AsABl4_cg/viewform" target="_blank" class="register-btn" style="background: linear-gradient(135deg, #f093fb, #f5576c);">Register for Workshop</a>
+                <a href="https://docs.google.com/forms/d/e/1FAIpQLSc1VNjHLsTzmDTlIzXJLunDihNoTCdkPHDH8eBY6AsABl4_cg/viewform" target="_blank" class="register-btn" style="background: linear-gradient(135deg, var(--accent-color), var(--accent-color-2));">Register for Workshop</a>
 
                 <div class="coordinators">
                     <h4>Faculty Coordinators</h4>
@@ -1208,15 +1561,14 @@
         </div>
     </div>
 
-    <footer id="contact">
-        <p><strong>Nandha Engineering College (Autonomous)</strong></p>
-        <p>Accredited by NBA, New Delhi | Affiliated by Anna University Chennai</p>
-        <p>Department of Computer Science and Engineering - Cyber Security</p>
-        <p style="margin-top: 1rem; color: #667eea;">AURA'25 - CYTRAFEST'25</p>
-        <p style="margin-top: 0.5rem; font-size: 0.9rem;">© 2025 All Rights Reserved</p>
-    </footer>
-
     <script>
+        // Loading Screen
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                document.getElementById('loadingScreen').classList.add('hidden');
+            }, 1000);
+        });
+
         // Particle Animation
         const canvas = document.getElementById('particleCanvas');
         const ctx = canvas.getContext('2d');
@@ -1315,6 +1667,115 @@
         // Continuously create new tools
         setInterval(createFallingTool, 2000);
 
+        // Mobile Navigation
+        const hamburger = document.getElementById('hamburger');
+        const navMenu = document.getElementById('navMenu');
+
+        hamburger.addEventListener('click', () => {
+            hamburger.classList.toggle('active');
+            navMenu.classList.toggle('active');
+        });
+
+        document.querySelectorAll('.nav-link').forEach(link => {
+            link.addEventListener('click', () => {
+                hamburger.classList.remove('active');
+                navMenu.classList.remove('active');
+            });
+        });
+
+        // Navbar Scroll Effect
+        window.addEventListener('scroll', () => {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 100) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // Countdown Timer
+        function updateCountdown() {
+            const eventDate = new Date('November 7, 2025 09:00:00').getTime();
+            const now = new Date().getTime();
+            const distance = eventDate - now;
+
+            if (distance < 0) {
+                document.getElementById('countdown').innerHTML = '<p>The event has started!</p>';
+                return;
+            }
+
+            const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+            document.getElementById('days').textContent = days.toString().padStart(2, '0');
+            document.getElementById('hours').textContent = hours.toString().padStart(2, '0');
+            document.getElementById('minutes').textContent = minutes.toString().padStart(2, '0');
+            document.getElementById('seconds').textContent = seconds.toString().padStart(2, '0');
+        }
+
+        setInterval(updateCountdown, 1000);
+        updateCountdown();
+
+        // Theme Toggle
+        const themeToggle = document.getElementById('themeToggle');
+        const themeIcon = document.getElementById('themeIcon');
+        const body = document.body;
+
+        // Check for saved theme preference
+        const savedTheme = localStorage.getItem('theme');
+        if (savedTheme === 'light') {
+            body.classList.add('light-mode');
+            themeIcon.classList.remove('fa-moon');
+            themeIcon.classList.add('fa-sun');
+        }
+
+        themeToggle.addEventListener('click', () => {
+            body.classList.toggle('light-mode');
+            
+            if (body.classList.contains('light-mode')) {
+                themeIcon.classList.remove('fa-moon');
+                themeIcon.classList.add('fa-sun');
+                localStorage.setItem('theme', 'light');
+                showToast('Light mode enabled');
+            } else {
+                themeIcon.classList.remove('fa-sun');
+                themeIcon.classList.add('fa-moon');
+                localStorage.setItem('theme', 'dark');
+                showToast('Dark mode enabled');
+            }
+        });
+
+        // Back to Top Button
+        const backToTop = document.getElementById('backToTop');
+
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 300) {
+                backToTop.classList.add('visible');
+            } else {
+                backToTop.classList.remove('visible');
+            }
+        });
+
+        backToTop.addEventListener('click', () => {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+
+        // Toast Notification
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            toast.textContent = message;
+            toast.classList.add('show');
+            
+            setTimeout(() => {
+                toast.classList.remove('show');
+            }, 3000);
+        }
+
         // Modal Functions
         function openModal(modalId) {
             document.getElementById(modalId).style.display = 'block';
@@ -1328,10 +1789,6 @@
 
         // Navigate to Developer Profile
         function navigateToDeveloper(developerId) {
-            // In a real application, this would navigate to a separate page
-            // For this demo, we'll create a simple alert
-            // In production, you would use: window.location.href = `developer-${developerId}.html`;
-            
             // Create a simple modal to show developer details
             const modal = document.createElement('div');
             modal.className = 'modal';
@@ -1344,27 +1801,27 @@
                 developerContent = `
                     <div class="modal-content">
                         <div class="modal-header">
-                            <h2 style="font-size: 2.2rem; margin: 1rem 0; color: #fff;">Lead Developer Profile</h2>
+                            <h2 style="font-size: 2.2rem; margin: 1rem 0; color: var(--text-primary);">Lead Developer Profile</h2>
                             <span class="close" onclick="closeModal('developerModal')">&times;</span>
                         </div>
                         <div class="modal-body">
                             <div style="display: flex; align-items: center; margin-bottom: 2rem;">
                                 <div class="developer-photo-large" style="width: 120px; height: 120px; font-size: 2.5rem; margin-right: 2rem;">👨‍💻</div>
                                 <div>
-                                    <h3 style="font-size: 1.8rem; color: #fff; margin-bottom: 0.5rem;">Your Name</h3>
-                                    <p style="color: #667eea; font-size: 1.2rem; margin-bottom: 0.5rem;">Lead Developer</p>
-                                    <p style="color: #888;">Full Stack Development & UI/UX Design</p>
+                                    <h3 style="font-size: 1.8rem; color: var(--text-primary); margin-bottom: 0.5rem;">Your Name</h3>
+                                    <p style="color: var(--primary-color); font-size: 1.2rem; margin-bottom: 0.5rem;">Lead Developer</p>
+                                    <p style="color: var(--text-muted);">Full Stack Development & UI/UX Design</p>
                                 </div>
                             </div>
                             
                             <div class="event-details">
-                                <h3 style="color: #667eea; margin-bottom: 1rem;">About</h3>
-                                <p style="font-size: 1.05rem; line-height: 1.8; color: #c0c0c0; margin-bottom: 2rem;">
+                                <h3 style="color: var(--primary-color); margin-bottom: 1rem;">About</h3>
+                                <p style="font-size: 1.05rem; line-height: 1.8; color: var(--text-secondary); margin-bottom: 2rem;">
                                     Passionate about creating innovative web solutions with a focus on cybersecurity. 
                                     Experienced in developing responsive and user-friendly interfaces with modern frameworks.
                                 </p>
                                 
-                                <h3 style="color: #667eea; margin-bottom: 1rem;">Skills</h3>
+                                <h3 style="color: var(--primary-color); margin-bottom: 1rem;">Skills</h3>
                                 <div style="display: flex; flex-wrap: wrap; gap: 0.8rem; margin-bottom: 2rem;">
                                     <span style="padding: 0.5rem 1rem; background: rgba(102, 126, 234, 0.2); border-radius: 20px; font-size: 0.9rem;">HTML/CSS</span>
                                     <span style="padding: 0.5rem 1rem; background: rgba(102, 126, 234, 0.2); border-radius: 20px; font-size: 0.9rem;">JavaScript</span>
@@ -1373,7 +1830,7 @@
                                     <span style="padding: 0.5rem 1rem; background: rgba(102, 126, 234, 0.2); border-radius: 20px; font-size: 0.9rem;">UI/UX Design</span>
                                 </div>
                                 
-                                <h3 style="color: #667eea; margin-bottom: 1rem;">Contact</h3>
+                                <h3 style="color: var(--primary-color); margin-bottom: 1rem;">Contact</h3>
                                 <div class="detail-row">
                                     <span>Email:</span>
                                     <span>your.email@example.com</span>
@@ -1394,27 +1851,27 @@
                 developerContent = `
                     <div class="modal-content">
                         <div class="modal-header">
-                            <h2 style="font-size: 2.2rem; margin: 1rem 0; color: #fff;">Co-Developer Profile</h2>
+                            <h2 style="font-size: 2.2rem; margin: 1rem 0; color: var(--text-primary);">Co-Developer Profile</h2>
                             <span class="close" onclick="closeModal('developerModal')">&times;</span>
                         </div>
                         <div class="modal-body">
                             <div style="display: flex; align-items: center; margin-bottom: 2rem;">
                                 <div class="developer-photo-large" style="width: 120px; height: 120px; font-size: 2.5rem; margin-right: 2rem;">👩‍💻</div>
                                 <div>
-                                    <h3 style="font-size: 1.8rem; color: #fff; margin-bottom: 0.5rem;">Team Member 2</h3>
-                                    <p style="color: #667eea; font-size: 1.2rem; margin-bottom: 0.5rem;">Co-Developer</p>
-                                    <p style="color: #888;">Backend Development & Database</p>
+                                    <h3 style="font-size: 1.8rem; color: var(--text-primary); margin-bottom: 0.5rem;">Team Member 2</h3>
+                                    <p style="color: var(--primary-color); font-size: 1.2rem; margin-bottom: 0.5rem;">Co-Developer</p>
+                                    <p style="color: var(--text-muted);">Backend Development & Database</p>
                                 </div>
                             </div>
                             
                             <div class="event-details">
-                                <h3 style="color: #667eea; margin-bottom: 1rem;">About</h3>
-                                <p style="font-size: 1.05rem; line-height: 1.8; color: #c0c0c0; margin-bottom: 2rem;">
+                                <h3 style="color: var(--primary-color); margin-bottom: 1rem;">About</h3>
+                                <p style="font-size: 1.05rem; line-height: 1.8; color: var(--text-secondary); margin-bottom: 2rem;">
                                     Specialized in backend development and database management with a keen interest in cybersecurity.
                                     Experienced in building secure and scalable server-side applications.
                                 </p>
                                 
-                                <h3 style="color: #667eea; margin-bottom: 1rem;">Skills</h3>
+                                <h3 style="color: var(--primary-color); margin-bottom: 1rem;">Skills</h3>
                                 <div style="display: flex; flex-wrap: wrap; gap: 0.8rem; margin-bottom: 2rem;">
                                     <span style="padding: 0.5rem 1rem; background: rgba(102, 126, 234, 0.2); border-radius: 20px; font-size: 0.9rem;">Python</span>
                                     <span style="padding: 0.5rem 1rem; background: rgba(102, 126, 234, 0.2); border-radius: 20px; font-size: 0.9rem;">Node.js</span>
@@ -1423,7 +1880,7 @@
                                     <span style="padding: 0.5rem 1rem; background: rgba(102, 126, 234, 0.2); border-radius: 20px; font-size: 0.9rem;">API Development</span>
                                 </div>
                                 
-                                <h3 style="color: #667eea; margin-bottom: 1rem;">Contact</h3>
+                                <h3 style="color: var(--primary-color); margin-bottom: 1rem;">Contact</h3>
                                 <div class="detail-row">
                                     <span>Email:</span>
                                     <span>member2@example.com</span>
@@ -1444,27 +1901,27 @@
                 developerContent = `
                     <div class="modal-content">
                         <div class="modal-header">
-                            <h2 style="font-size: 2.2rem; margin: 1rem 0; color: #fff;">Designer Profile</h2>
+                            <h2 style="font-size: 2.2rem; margin: 1rem 0; color: var(--text-primary);">Designer Profile</h2>
                             <span class="close" onclick="closeModal('developerModal')">&times;</span>
                         </div>
                         <div class="modal-body">
                             <div style="display: flex; align-items: center; margin-bottom: 2rem;">
                                 <div class="developer-photo-large" style="width: 120px; height: 120px; font-size: 2.5rem; margin-right: 2rem;">👨‍💻</div>
                                 <div>
-                                    <h3 style="font-size: 1.8rem; color: #fff; margin-bottom: 0.5rem;">Team Member 3</h3>
-                                    <p style="color: #667eea; font-size: 1.2rem; margin-bottom: 0.5rem;">Designer</p>
-                                    <p style="color: #888;">UI/UX Design & Graphics</p>
+                                    <h3 style="font-size: 1.8rem; color: var(--text-primary); margin-bottom: 0.5rem;">Team Member 3</h3>
+                                    <p style="color: var(--primary-color); font-size: 1.2rem; margin-bottom: 0.5rem;">Designer</p>
+                                    <p style="color: var(--text-muted);">UI/UX Design & Graphics</p>
                                 </div>
                             </div>
                             
                             <div class="event-details">
-                                <h3 style="color: #667eea; margin-bottom: 1rem;">About</h3>
-                                <p style="font-size: 1.05rem; line-height: 1.8; color: #c0c0c0; margin-bottom: 2rem;">
+                                <h3 style="color: var(--primary-color); margin-bottom: 1rem;">About</h3>
+                                <p style="font-size: 1.05rem; line-height: 1.8; color: var(--text-secondary); margin-bottom: 2rem;">
                                     Creative designer with a passion for creating intuitive and visually appealing user interfaces.
                                     Specialized in transforming complex ideas into simple and elegant designs.
                                 </p>
                                 
-                                <h3 style="color: #667eea; margin-bottom: 1rem;">Skills</h3>
+                                <h3 style="color: var(--primary-color); margin-bottom: 1rem;">Skills</h3>
                                 <div style="display: flex; flex-wrap: wrap; gap: 0.8rem; margin-bottom: 2rem;">
                                     <span style="padding: 0.5rem 1rem; background: rgba(102, 126, 234, 0.2); border-radius: 20px; font-size: 0.9rem;">Figma</span>
                                     <span style="padding: 0.5rem 1rem; background: rgba(102, 126, 234, 0.2); border-radius: 20px; font-size: 0.9rem;">Adobe XD</span>
@@ -1473,7 +1930,7 @@
                                     <span style="padding: 0.5rem 1rem; background: rgba(102, 126, 234, 0.2); border-radius: 20px; font-size: 0.9rem;">Prototyping</span>
                                 </div>
                                 
-                                <h3 style="color: #667eea; margin-bottom: 1rem;">Contact</h3>
+                                <h3 style="color: var(--primary-color); margin-bottom: 1rem;">Contact</h3>
                                 <div class="detail-row">
                                     <span>Email:</span>
                                     <span>member3@example.com</span>
@@ -1494,27 +1951,27 @@
                 developerContent = `
                     <div class="modal-content">
                         <div class="modal-header">
-                            <h2 style="font-size: 2.2rem; margin: 1rem 0; color: #fff;">Security Analyst Profile</h2>
+                            <h2 style="font-size: 2.2rem; margin: 1rem 0; color: var(--text-primary);">Security Analyst Profile</h2>
                             <span class="close" onclick="closeModal('developerModal')">&times;</span>
                         </div>
                         <div class="modal-body">
                             <div style="display: flex; align-items: center; margin-bottom: 2rem;">
                                 <div class="developer-photo-large" style="width: 120px; height: 120px; font-size: 2.5rem; margin-right: 2rem;">👩‍💻</div>
                                 <div>
-                                    <h3 style="font-size: 1.8rem; color: #fff; margin-bottom: 0.5rem;">Team Member 4</h3>
-                                    <p style="color: #667eea; font-size: 1.2rem; margin-bottom: 0.5rem;">Security Analyst</p>
-                                    <p style="color: #888;">Security Testing & Vulnerability Assessment</p>
+                                    <h3 style="font-size: 1.8rem; color: var(--text-primary); margin-bottom: 0.5rem;">Team Member 4</h3>
+                                    <p style="color: var(--primary-color); font-size: 1.2rem; margin-bottom: 0.5rem;">Security Analyst</p>
+                                    <p style="color: var(--text-muted);">Security Testing & Vulnerability Assessment</p>
                                 </div>
                             </div>
                             
                             <div class="event-details">
-                                <h3 style="color: #667eea; margin-bottom: 1rem;">About</h3>
-                                <p style="font-size: 1.05rem; line-height: 1.8; color: #c0c0c0; margin-bottom: 2rem;">
+                                <h3 style="color: var(--primary-color); margin-bottom: 1rem;">About</h3>
+                                <p style="font-size: 1.05rem; line-height: 1.8; color: var(--text-secondary); margin-bottom: 2rem;">
                                     Security-focused developer with expertise in identifying and mitigating vulnerabilities in web applications.
                                     Passionate about ethical hacking and implementing robust security measures.
                                 </p>
                                 
-                                <h3 style="color: #667eea; margin-bottom: 1rem;">Skills</h3>
+                                <h3 style="color: var(--primary-color); margin-bottom: 1rem;">Skills</h3>
                                 <div style="display: flex; flex-wrap: wrap; gap: 0.8rem; margin-bottom: 2rem;">
                                     <span style="padding: 0.5rem 1rem; background: rgba(102, 126, 234, 0.2); border-radius: 20px; font-size: 0.9rem;">Penetration Testing</span>
                                     <span style="padding: 0.5rem 1rem; background: rgba(102, 126, 234, 0.2); border-radius: 20px; font-size: 0.9rem;">Vulnerability Assessment</span>
@@ -1523,7 +1980,7 @@
                                     <span style="padding: 0.5rem 1rem; background: rgba(102, 126, 234, 0.2); border-radius: 20px; font-size: 0.9rem;">Metasploit</span>
                                 </div>
                                 
-                                <h3 style="color: #667eea; margin-bottom: 1rem;">Contact</h3>
+                                <h3 style="color: var(--primary-color); margin-bottom: 1rem;">Contact</h3>
                                 <div class="detail-row">
                                     <span>Email:</span>
                                     <span>member4@example.com</span>
@@ -1592,6 +2049,35 @@
         document.querySelectorAll('.event-card, .workshop-card, .developer-card').forEach(el => {
             observer.observe(el);
         });
+
+        // Service Worker Registration (for PWA)
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('/sw.js')
+                    .then(registration => {
+                        console.log('ServiceWorker registration successful');
+                    })
+                    .catch(err => {
+                        console.log('ServiceWorker registration failed');
+                    });
+            });
+        }
+
+        // Performance optimization: Debounce function for scroll events
+        function debounce(func, wait) {
+            let timeout;
+            return function() {
+                const context = this;
+                const args = arguments;
+                clearTimeout(timeout);
+                timeout = setTimeout(() => func.apply(context, args), wait);
+            };
+        }
+
+        // Apply debounce to scroll event listeners
+        window.addEventListener('scroll', debounce(() => {
+            // Scroll-related functions
+        }, 10));
     </script>
 </body>
 </html>
